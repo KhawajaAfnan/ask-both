@@ -61,7 +61,8 @@ def saved_result(mine: str, rival: str) -> Path | None:
 
 def visitor(request: Request) -> str:
     """The host's proxy sets this header. A faked one only dodges the per-visitor limit, not the daily one."""
-    return request.headers.get("cf-connecting-ip") or (request.client.host if request.client else "")
+    header = "x-real-ip" if os.environ.get("VERCEL") else "cf-connecting-ip"
+    return request.headers.get(header) or (request.client.host if request.client else "")
 
 
 def load(address: str) -> dict:

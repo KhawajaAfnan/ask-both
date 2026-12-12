@@ -1,7 +1,8 @@
 """Keeps a public copy from being used up. Switched on with ASKBOTH_PUBLIC=1.
 
-Counts are kept in memory, so the host must run one process. A restart clears them,
-which is why the real Olostep balance is checked too.
+Counts are kept in memory, so they are exact on a host that runs one process. A restart
+clears them, and a host that starts several copies (Vercel) counts in each one, so the
+real Olostep balance is checked before every paid run too. That check is the hard stop.
 """
 
 import os

@@ -65,11 +65,11 @@ Run the tests with `pip install pytest` and `python -m pytest`.
 
 ## Host it
 
-`render.yaml` sets up a free [Render](https://render.com) service: choose New, then Blueprint, pick this repo and paste your Olostep key when asked. The key stays on the server.
+On [Vercel](https://vercel.com), import this repo and add two environment variables: `OLOSTEP_API_KEY` and `ASKBOTH_PUBLIC` set to `1`. On [Render](https://render.com), choose New, then Blueprint, and pick this repo; `render.yaml` does the rest. Render asks for a card even for its free plan. Either way the key stays on the server.
 
-With `ASKBOTH_PUBLIC=1`, which `render.yaml` sets, each visitor gets 3 new comparisons and 10 questions a day, and the whole site gets 10 and 40. Before each paid run the app checks the real Olostep balance and stops while 300 credits are still left. The two finished examples and any comparison already run stay free to open. To change the limits, edit `agent/limits.py`.
+With `ASKBOTH_PUBLIC=1`, each visitor gets 3 new comparisons and 10 questions a day, and the whole site gets 10 and 40. Before each paid run the app checks the real Olostep balance and stops while 300 credits are still left. The two finished examples and any comparison already run stay free to open. To change the limits, edit `agent/limits.py`.
 
-Run one process only, because the counts are kept in memory. Free Render services sleep when idle, so the first visit can take about a minute.
+The daily counts are kept in memory, so they are exact only on a host that runs one process, such as Render. Vercel can start several copies that each keep their own count, so there the credit check is the real stop. Free Render services sleep when idle, so the first visit can take about a minute.
 
 ## Develop without credits
 

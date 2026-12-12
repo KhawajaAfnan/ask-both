@@ -4,8 +4,10 @@ import html
 import ipaddress
 import json
 import math
+import os
 import re
 import socket
+import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -16,7 +18,8 @@ import httpx
 
 from .olostep_client import OlostepClient, OlostepError
 
-CACHE = Path(__file__).resolve().parent.parent / ".cache"
+# Vercel only allows writing to the temporary folder.
+CACHE = Path(tempfile.gettempdir()) / "askboth" if os.environ.get("VERCEL") else Path(__file__).resolve().parent.parent / ".cache"
 MAX_PAGES = 12
 READ_SECONDS = 75
 USEFUL = re.compile(
