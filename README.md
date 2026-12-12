@@ -63,6 +63,14 @@ Open http://127.0.0.1:8000. A new comparison takes two to three minutes and uses
 
 Run the tests with `pip install pytest` and `python -m pytest`.
 
+## Host it
+
+`render.yaml` sets up a free [Render](https://render.com) service: choose New, then Blueprint, pick this repo and paste your Olostep key when asked. The key stays on the server.
+
+With `ASKBOTH_PUBLIC=1`, which `render.yaml` sets, each visitor gets 3 new comparisons and 10 questions a day, and the whole site gets 10 and 40. Before each paid run the app checks the real Olostep balance and stops while 300 credits are still left. The two finished examples and any comparison already run stay free to open. To change the limits, edit `agent/limits.py`.
+
+Run one process only, because the counts are kept in memory. Free Render services sleep when idle, so the first visit can take about a minute.
+
 ## Develop without credits
 
 Set `ASKBOTH_LOCAL_LLM` to the address of a local OpenAI-compatible model server, such as `llama.cpp`. The app then reads pages directly and uses that model instead of Olostep. This is for development only: it can't read pages that need a browser.
@@ -76,4 +84,4 @@ Set `ASKBOTH_LOCAL_LLM` to the address of a local OpenAI-compatible model server
 - An ad's quote is checked to be on the site, but the quote may not fully support the ad's wording.
 - The grading can miss an answer that is on the page. Open the source before acting on it.
 - Sites whose `robots.txt` refuses automated readers are left alone.
-- There are no accounts or usage limits, so don't host it publicly with your own key.
+- There are no accounts. A public copy relies on the limits described under Host it.

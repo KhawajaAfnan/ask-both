@@ -86,6 +86,7 @@ blockquote{margin:4px 0 6px;overflow-wrap:anywhere}
 .ad details{font-size:15px;margin-top:8px}
 .offers{margin:4px 0 0;padding-left:20px}
 .wait{color:var(--soft)}
+.examples{margin-top:22px;color:var(--soft)}.examples button{margin-right:14px}
 @media(max-width:640px){.ad .pair,.clash .pair{grid-template-columns:1fr}.start .pair{grid-template-columns:1fr}.turn .pair{grid-template-columns:1fr;gap:10px}.reply::before{content:attr(data-host);font-size:14px;color:var(--soft);display:block}.paste{flex-direction:column;align-items:stretch;padding:14px}.signs{position:static}}
 </style>
 </head>
@@ -100,6 +101,7 @@ blockquote{margin:4px 0 6px;overflow-wrap:anywhere}
       <div class="rival"><div class="awning"></div><div class="front"><label for="rival">A rival’s website</label><input id="rival" placeholder="theirshop.com" autocomplete="off" inputmode="url" required maxlength="300"></div></div>
     </div>
     <div class="go"><button>Ask both websites</button><span class="note">Takes two to three minutes the first time.</span></div>
+    <p class="examples">Or open a finished example: <button type="button" class="plain" data-mine="zellbury.com" data-rival="outfitters.com.pk">Zellbury and Outfitters</button> <button type="button" class="plain" data-mine="interwood.pk" data-rival="habitt.com">Interwood and Habitt</button></p>
     <p class="error" id="problem" role="alert" hidden></p>
   </form>
 </section>
@@ -237,6 +239,7 @@ $('#ask form').onsubmit=async e=>{
   }catch(x){n.lastChild.className='error';n.lastChild.textContent=x.message}
   b.disabled=false;input.focus()
 }
+for(const b of document.querySelectorAll('.examples button'))b.onclick=()=>{$('#mine').value=b.dataset.mine;$('#rival').value=b.dataset.rival;$('form.start').requestSubmit()}
 $('#again').onclick=()=>{show('start');$('#mine').focus()}
 }
 </script>

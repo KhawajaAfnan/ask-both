@@ -1,0 +1,227 @@
+{
+ "ads": [
+  {
+   "angle": "Materials and finish",
+   "a_headline": "A Desk with Distinctive Finishes",
+   "a_text": "The Aston desk pairs Halifax oak and Kerala concrete with an MS-pipe metallic base finished in off-white powder coating.",
+   "b_headline": "Want to know what's in the desk?",
+   "b_text": "Aston uses Halifax oak, Kerala concrete, and a metallic base made with MS pipe and finished in off-white powder coating.",
+   "quote": "Desk Top and Vanity Panel: Halifax Oak\n- Side Rack: Halifax Oak with Kerala concrete\n- Carcass: Kerala Concrete\n- Base: Metallic base with MS Pipe\n- Base Finish: Off-White Powder-Coat",
+   "url": "https://interwood.pk/products/aston-2-0-manager-desk-with-side-rack-left"
+  },
+  {
+   "angle": "Assembly assistance",
+   "a_headline": "Assembly Help After Delivery",
+   "a_text": "Our team visits the day after delivery; assembly is free in Karachi, Lahore and Islamabad, and charged in other cities.",
+   "b_headline": "Worried about putting it together?",
+   "b_text": "After delivery, our team visits the next day. Assembly is free in Karachi, Lahore and Islamabad; charges apply in other cities.",
+   "quote": "Depending on your location, assembly services may be charged.",
+   "url": "https://interwood.pk/pages/shipping-and-delivery"
+  }
+ ],
+ "clashes": [
+  {
+   "about": "Delivery cost",
+   "quote": "FREE Nationwide Delivery!",
+   "url": "https://interwood.pk",
+   "conflict": {
+    "quote": "Delivery Charges Apply",
+    "url": "https://interwood.pk/pages/shipping-and-delivery"
+   },
+   "explanation": "One page says “FREE Nationwide Delivery!”, but another says delivery charges apply in all other cities."
+  },
+  {
+   "about": "Returns and refunds",
+   "quote": "We have a 30-day return policy, which means you have 30 days after receiving your item to request a return.",
+   "url": "https://interwood.pk/policies/refund-policy",
+   "conflict": {
+    "quote": "Once the product is delivered and our delivery/installation team leaves your location, we will be able to only honor manufacturing defects and other fair usage breakages as described by the warranty policy.",
+    "url": "https://interwood.pk/policies/shipping-policy"
+   },
+   "explanation": "One page allows customers to request returns within 30 days, but another limits post-delivery help to defects and warranty breakages."
+  }
+ ],
+ "business_type": "Online home and office furniture retailer",
+ "rows": [
+  {
+   "question": "Will it fit my space and entryways?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "The Aston desk measures 72 W × 69 D × 30 H inches; whether it clears your entryways depends on their measurements.",
+    "quote": "Manager Desk with Side Rack Size: 72 W 69 D 30 H (inches)",
+    "url": "https://interwood.pk/products/aston-2-0-manager-desk-with-side-rack-left"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "For V931-PK, the listed width is 90 cm, but the pages do not give your entryway measurements or clearance.",
+    "quote": "Size: 90 cm",
+    "url": "https://habitt.com/products/v931-pk"
+   },
+   "next_step": "Make this clear: Whether it fits your entryways and available space.",
+   "text_to_add": "Please compare the desk dimensions with your available space and entryways: [required clearance measurements]."
+  },
+  {
+   "question": "What materials and construction are used?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "The Aston desk uses Halifax oak, Kerala concrete, and a metallic base made with MS pipe and finished in off-white powder coating.",
+    "quote": "Desk Top and Vanity Panel: Halifax Oak\n- Side Rack: Halifax Oak with Kerala concrete\n- Carcass: Kerala Concrete\n- Base: Metallic base with MS Pipe\n- Base Finish: Off-White Powder-Coat",
+    "url": "https://interwood.pk/products/aston-2-0-manager-desk-with-side-rack-left"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "V931-PK is listed with an inox body and black-glass finish, but no fuller construction details are given.",
+    "quote": "Finish: Inox body+ Black glass",
+    "url": "https://habitt.com/products/v931-pk"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "What is the total price, including delivery?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "The Aston desk is Rs.150,300; delivery is free in Karachi, Lahore and Islamabad, while other locations may have weight- and distance-based charges.",
+    "quote": "Delivery charges are calculated on the basis of weight and distance.",
+    "url": "https://interwood.pk/pages/shipping-and-delivery"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "V962-PK costs Rs.159,000 before delivery; delivery charges vary by destination and price band, so your exact total is not stated.",
+    "quote": "Estimated delivery times and shipping charges vary by product price and shipping location.",
+    "url": "https://habitt.com/products/v931-pk"
+   },
+   "next_step": "Make this clear: The delivery charge and total for your address.",
+   "text_to_add": "Your total for the Aston desk, including delivery to [your address], is [total price]."
+  },
+  {
+   "question": "How long will delivery take to my address?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "For the Aston desk, estimated pre-order delivery is 20 to 30 working days, and our team will confirm the exact timing.",
+    "quote": "Delivered in 20 to 30 working days",
+    "url": "https://interwood.pk/products/aston-2-0-manager-desk-with-side-rack-left"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Furniture delivery is 15–25 working days and home products typically take 10–12 working days; no address-specific date is given.",
+    "quote": "Furniture products are delivered within 15–25 working days, while home products are typically delivered within 10–12 working days.",
+    "url": "https://habitt.com/pages/faq-n"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "Is assembly or installation included?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "Our team visits the day after delivery for assembly; assembly is free in Karachi, Lahore and Islamabad and charged in other cities.",
+    "quote": "Depending on your location, assembly services may be charged.",
+    "url": "https://interwood.pk/pages/shipping-and-delivery"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "Habitt offers assembly and installation appointments at checkout or in-store, but its general policy does not say they are included.",
+    "quote": "Book a service appointment at checkout or in store.",
+    "url": "https://habitt.com/pages/services"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "What warranty and after-sales support do I get?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "All items have a 1-year warranty for shipping or delivery damage, and we offer after-sales support, but the warranty’s full coverage is unclear.",
+    "quote": "All our items come with a 1-year warranty so in case of any damage during shipping or delivery, we will ensure it is either repaired or replaced.",
+    "url": "https://interwood.pk/pages/shipping-and-delivery"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Furniture has a six-month warranty; appliance coverage may be manufacturer-provided, and customer support is reachable by phone or email.",
+    "quote": "Habitt furniture comes with a 6-month warranty from the date of delivery.",
+    "url": "https://habitt.com/pages/faq-n"
+   },
+   "next_step": "Make this clear: Warranty coverage beyond shipping or delivery damage.",
+   "text_to_add": "Our 1-year warranty covers [covered issues]. For after-sales support, contact us at [support contact]."
+  },
+  {
+   "question": "What is your return or exchange policy?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "After delivery, we do not offer refunds or exchanges unless the item is defective, damaged or different from what you ordered.",
+    "quote": "Unless the product is defective, damaged or different from what you ordered, once your item has been delivered, we do not offer any refunds or exchanges.",
+    "url": "https://interwood.pk/pages/shipping-and-delivery"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Valid damage, defect, or incorrect-item requests must be reported within 24 hours; change-of-mind refunds are not allowed for correctly delivered items.",
+    "quote": "Change of mind returns or refunds are not allowed if the product is delivered as shown on the website and in perfect condition.",
+    "url": "https://habitt.com/pages/faq-n"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  }
+ ],
+ "yours": {
+  "host": "interwood.pk",
+  "pages": [
+   "https://interwood.pk",
+   "https://interwood.pk/pages/about",
+   "https://interwood.pk/pages/contact",
+   "https://interwood.pk/pages/payment",
+   "https://interwood.pk/pages/about-us",
+   "https://interwood.pk/pages/terms-of-use",
+   "https://interwood.pk/pages/store-locator",
+   "https://interwood.pk/policies/refund-policy",
+   "https://interwood.pk/policies/shipping-policy",
+   "https://interwood.pk/collections/coffee-tables",
+   "https://interwood.pk/products/sofa-recliner-power-brown-1",
+   "https://interwood.pk/products/aston-2-0-manager-desk-with-side-rack-left",
+   "https://interwood.pk/pages/shipping-and-delivery"
+  ],
+  "offers": [
+   {
+    "text": "Get up to 50% OFF this Winter!",
+    "url": "https://interwood.pk"
+   },
+   {
+    "text": "FREE Nationwide Delivery!",
+    "url": "https://interwood.pk"
+   },
+   {
+    "text": "Free delivery!",
+    "url": "https://interwood.pk/products/sofa-recliner-power-brown-1"
+   }
+  ]
+ },
+ "rival": {
+  "host": "habitt.com",
+  "pages": [
+   "https://habitt.com",
+   "https://habitt.com/pages/help",
+   "https://habitt.com/pages/about",
+   "https://habitt.com/pages/faq-n",
+   "https://habitt.com/pages/storess",
+   "https://habitt.com/pages/feedback",
+   "https://habitt.com/pages/services",
+   "https://habitt.com/pages/contact-us",
+   "https://habitt.com/pages/installments",
+   "https://habitt.com/pages/contact-form",
+   "https://habitt.com/products/v931-pk",
+   "https://habitt.com/products/v962-pk",
+   "https://habitt.com/pages/delivery-information?srsltid=AY6E962Tz6A-mQh05w9WvUEpEpvh2crwT4knphkjE3SSMlnIhjkiAQj6",
+   "https://habitt.com/pages/terms-condition"
+  ],
+  "offers": [
+   {
+    "text": "Online Exclusive: Flat 50% OFF on Rugs – Shop Now!",
+    "url": "https://habitt.com"
+   },
+   {
+    "text": "Flat 40% Off",
+    "url": "https://habitt.com"
+   }
+  ]
+ }
+}

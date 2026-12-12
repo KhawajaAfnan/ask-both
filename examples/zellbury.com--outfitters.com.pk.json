@@ -1,0 +1,229 @@
+{
+ "ads": [
+  {
+   "angle": "Knowing the delivery window",
+   "a_headline": "A Clear Delivery Estimate",
+   "a_text": "Delivery typically takes 5–7 business days, excluding holidays; timing may vary by location and courier.",
+   "b_headline": "Wondering When It May Arrive?",
+   "b_text": "The usual estimate is 5–7 business days, excluding holidays. Location and courier can affect timing.",
+   "quote": "The estimated delivery timeline is 5-7 business days, excluding holidays. Delivery times may vary based on your location and courier partner.",
+   "url": "https://zellbury.com/pages/faqs"
+  },
+  {
+   "angle": "Exchange peace of mind",
+   "a_headline": "30 Days To Exchange",
+   "a_text": "Eligible items can be exchanged within 30 days of delivery or purchase.",
+   "b_headline": "Worried About An Exchange?",
+   "b_text": "For eligible items, the exchange window is 30 days from delivery or purchase.",
+   "quote": "Article(s) purchased online or in-store are eligible for exchange within 30 days of delivery or purchase.",
+   "url": "https://zellbury.com/pages/return-exchange"
+  }
+ ],
+ "clashes": [
+  {
+   "about": "Delivery cost",
+   "quote": "Shop any 3 items—Get Free Delivery, Instantly",
+   "url": "https://zellbury.com/products/tunics-wpw2512824",
+   "conflict": {
+    "quote": "Free delivery is offered on orders containing 4 or more products.",
+    "url": "https://zellbury.com/products/blue"
+   },
+   "explanation": "One page promises free delivery with any three items, but another limits free delivery to orders of four or more products."
+  },
+  {
+   "about": "Delivery cost",
+   "quote": "Orders placed through Cash on Delivery are not subject to additional charges.",
+   "url": "https://zellbury.com/pages/payment",
+   "conflict": {
+    "quote": "A delivery fee of Rs. 200 and a cash handling fee of Rs. 50 apply to COD orders.",
+    "url": "https://zellbury.com/products/blue"
+   },
+   "explanation": "One page says COD orders have no additional charges, but another says COD orders incur a Rs. 200 delivery fee and Rs. 50 cash handling fee."
+  }
+ ],
+ "business_type": "Fashion apparel and accessories retailer for men, women, and children",
+ "rows": [
+  {
+   "question": "How well do the clothes fit true to size?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "For Tunics - 2824, the chart lists chest measurements by size, but does not establish whether it fits true to size.",
+    "quote": "Chest 19.5 20.5 21.5 22.5 24",
+    "url": "https://zellbury.com/products/tunics-wpw2512824"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "The Slim Fit Jeans are described as narrow and tapered, but the pages don’t say whether they fit true to size.",
+    "quote": "Narrow fit, tapering down giving the modern vibe you need but also loose enough to feel relaxed",
+    "url": "https://outfitters.com.pk/products/f0249-309"
+   },
+   "next_step": "Make this clear: Whether Tunics - 2824 fits true to size.",
+   "text_to_add": "Our Tunics - 2824 fits [true to size / small / large]."
+  },
+  {
+   "question": "How comfortable and durable are the fabrics?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "The Tunics - 2824 khaddar is described as durable, breathable, and comfortable throughout the day.",
+    "quote": "Khaddar's renowned durability and breathability make it an ideal choice for Pakistan's climate, ensuring you stay comfortable throughout the day.",
+    "url": "https://zellbury.com/products/tunics-wpw2512824"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "The Slim Fit Jeans are 99% cotton and 1% elastane, but comfort and durability aren’t stated.",
+    "quote": "99% Cotton 1% Elastane",
+    "url": "https://outfitters.com.pk/products/f0249-309"
+   },
+   "next_step": "Make this clear: How comfortable and durable fabrics other than this khaddar are.",
+   "text_to_add": "Our fabrics offer [comfort and durability details for each fabric]."
+  },
+  {
+   "question": "What is the total cost, including delivery?",
+   "yours": {
+    "verdict": "partly",
+    "answer": "Online payment has free delivery; other delivery and handling charges depend on the order and appear separately at checkout.",
+    "quote": "Applicable delivery and handling charges are displayed separately at checkout before order confirmation.",
+    "url": "https://zellbury.com/products/blue"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Item prices vary; Pakistan shipping is PKR 299, while the site advertises free shipping on prepaid orders.",
+    "quote": "FLAT Shipping 298 PKR + FBR POS Fee 1 PKR will be charged on order within Pakistan.",
+    "url": "https://outfitters.com.pk/pages/faqs"
+   },
+   "next_step": "Make this clear: The exact total depends on selected items and applicable checkout charges.",
+   "text_to_add": "Your total is [item subtotal] plus [applicable delivery and handling charges], shown at checkout."
+  },
+  {
+   "question": "How long will delivery take to reach me?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "Delivery typically takes 5–7 business days, excluding holidays, and may vary by location and courier partner.",
+    "quote": "The estimated delivery timeline is 5-7 business days, excluding holidays. Delivery times may vary based on your location and courier partner.",
+    "url": "https://zellbury.com/pages/faqs"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Delivery takes 5–7 working days on regular days and 7–10 working days during sales.",
+    "quote": "Orders will be delivered in 5-7 working days in regular days and during sales it will be delivered in 7-10 working days.",
+    "url": "https://outfitters.com.pk/policies/shipping-policy"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "Can I return or exchange items that don't fit?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "Eligible items can be exchanged within 30 days; online returns are available within 30 days for vouchers, subject to conditions and exclusions.",
+    "quote": "Article(s) purchased online or in-store are eligible for exchange within 30 days of delivery or purchase.",
+    "url": "https://zellbury.com/pages/return-exchange"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "Exchanges are limited to faulty, damaged, defective, or incorrect-specification items; the passages don’t clearly state the return rule for fit issues.",
+    "quote": "The item(s) is faulty, damaged or defective at the time of delivery.",
+    "url": "https://outfitters.com.pk/policies/refund-policy"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "What payment methods can I use?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "You can pay by cash on delivery, credit or debit card, or mobile wallet; BaadMay also offers three monthly installments.",
+    "quote": "The payment options we offer are: Cash on Delivery, Credit / Debit Cards, Mobile Wallets",
+    "url": "https://zellbury.com/pages/faqs"
+   },
+   "rival": {
+    "verdict": "partly",
+    "answer": "Cash on delivery is available, but the passages don’t provide a complete list of payment methods.",
+    "quote": "In the Payment Information form, “Cash on Delivery” will be selected by default.",
+    "url": "https://outfitters.com.pk/pages/faqs"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  },
+  {
+   "question": "Can I track my order after purchase?",
+   "yours": {
+    "verdict": "answered",
+    "answer": "After your order is confirmed, you can check its status on the website using your order number.",
+    "quote": "Once the order is placed and it got confirmed customers can check the status of their order from the website with the order number",
+    "url": "https://zellbury.com/pages/faqs"
+   },
+   "rival": {
+    "verdict": "answered",
+    "answer": "Yes, you can check your order status in your account and track it in real time.",
+    "quote": "you will be able to track your order in real time.",
+    "url": "https://outfitters.com.pk/pages/faqs"
+   },
+   "next_step": "",
+   "text_to_add": ""
+  }
+ ],
+ "yours": {
+  "host": "zellbury.com",
+  "pages": [
+   "https://zellbury.com",
+   "https://zellbury.com/pages/faqs",
+   "https://zellbury.com/pages/contact",
+   "https://zellbury.com/pages/payment",
+   "https://zellbury.com/pages/about-us",
+   "https://zellbury.com/pages/store-v2",
+   "https://zellbury.com/pages/contact-us",
+   "https://zellbury.com/pages/store-locator",
+   "https://zellbury.com/pages/return-exchange",
+   "https://zellbury.com/pages/store-locations",
+   "https://zellbury.com/products/blue",
+   "https://zellbury.com/products/tunics-wpw2512824"
+  ],
+  "offers": [
+   {
+    "text": "Buy 3 items and get free delivery",
+    "url": "https://zellbury.com"
+   },
+   {
+    "text": "Shop any 3 items—Get Free Delivery, Instantly",
+    "url": "https://zellbury.com/products/tunics-wpw2512824"
+   }
+  ]
+ },
+ "rival": {
+  "host": "outfitters.com.pk",
+  "pages": [
+   "https://outfitters.com.pk",
+   "https://outfitters.com.pk/pages/faqs",
+   "https://outfitters.com.pk/pages/shipping",
+   "https://outfitters.com.pk/pages/about-us",
+   "https://outfitters.com.pk/pages/terms-conditions",
+   "https://outfitters.com.pk/policies/refund-policy",
+   "https://outfitters.com.pk/policies/shipping-policy",
+   "https://outfitters.com.pk/pages/shipping-mobile-app",
+   "https://outfitters.com.pk/pages/about-us-mobile-app",
+   "https://outfitters.com.pk/pages/shipping-deliveries",
+   "https://outfitters.com.pk/products/f0327-202",
+   "https://outfitters.com.pk/products/f0249-309",
+   "https://outfitters.com.pk/pages/shopping-guide"
+  ],
+  "offers": [
+   {
+    "text": "Enjoy Free Shipping on All Prepaid Orders!",
+    "url": "https://outfitters.com.pk"
+   },
+   {
+    "text": "Special Prices Flat 50% I 30% Off",
+    "url": "https://outfitters.com.pk"
+   },
+   {
+    "text": "60% off & Beyond",
+    "url": "https://outfitters.com.pk"
+   },
+   {
+    "text": "Our team will verify the claim and arrange free return shipping (if applicable).",
+    "url": "https://outfitters.com.pk/pages/shopping-guide"
+   }
+  ]
+ }
+}

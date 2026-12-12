@@ -1,9 +1,14 @@
-import pytest
+import json
 
+import pytest
+from fastapi.testclient import TestClient
+
+import app as server
 from agent import compare as compare_module
 from agent import site as site_module
 from agent.clashes import find_clashes
 from agent.compare import _check, _usable, compare
+from agent.limits import LimitError, Limits
 from agent.marketing import ads
 from agent.site import SiteError, _check_public, _choose, _clean, host_of, locate, offers, passages
 
@@ -213,3 +218,40 @@ def test_a_repeated_paragraph_takes_one_passage_slot():
     shop = {"pages": [{"url": f"https://a.com/{i}", "text": copy} for i in range(3)] + [{"url": "https://a.com/x", "text": "Delivery takes two days. " + "Sofas and tables. " * 20}]}
     texts = [p["text"] for p in passages(shop, "delivery charges", 2)]
     assert len(texts) == 2 and any("two days" in t for t in texts)
+
+
+def test_public_limits(monkeypatch):
+    now = [0.0]
+    limits = Limits(credits=lambda: 5000, clock=lambda: now[0])
+    for _ in range(3):
+        limits.start("compare", "a")
+        limits.finish("compare")
+    with pytest.raises(LimitError, match="today’s 3"):
+        limits.start("compare", "a")
+    limits.start("compare", "b")
+    limits.start("compare", "c")
+    with pytest.raises(LimitError, match="right now"):
+        limits.start("compare", "d")
+    limits.finish("compare")
+    limits.finish("compare")
+    now[0] = 90000
+    limits.start("compare", "a")
+
+
+@pytest.mark.parametrize("credits", [lambda: 400, lambda: 1 / 0])
+def test_low_or_unknown_balance_stops_paid_runs(credits):
+    limits = Limits(credits=credits)
+    for _ in range(3):  # a refused run must not stay counted as running
+        with pytest.raises(LimitError, match="can’t run"):
+            limits.start("compare", "a")
+
+
+def test_examples_are_free_and_new_pairs_are_limited(monkeypatch):
+    monkeypatch.setenv("ASKBOTH_PUBLIC", "1")
+    monkeypatch.setattr(server, "limits", Limits(credits=lambda: 0))
+    web = TestClient(server.app)
+    example = web.post("/api/compare", json={"mine": "https://www.zellbury.com/", "rival": "outfitters.com.pk"})
+    assert json.loads(example.text.splitlines()[-1])["result"]["clashes"]
+    fresh = web.post("/api/compare", json={"mine": "a-shop.com", "rival": "b-shop.com"})
+    assert "can’t run" in json.loads(fresh.text.splitlines()[-1])["error"]
+    assert web.post("/api/ask", json={"mine": "a-shop.com", "rival": "b-shop.com", "question": "Do you deliver?"}).status_code == 429

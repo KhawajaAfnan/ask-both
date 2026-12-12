@@ -35,6 +35,13 @@ class OlostepClient:
             timeout=130,
         )
 
+    def credits(self) -> int:
+        """Credits left on the account."""
+        response = self._http.get("https://api.olostep.com/user/credits/info", timeout=20)
+        if not response.is_success:
+            raise self._error(response)
+        return int(response.json()["credits"])
+
     def _post(self, path: str, body: dict, timeout: float = 130) -> dict:
         for attempt in range(1, self._max_attempts + 1):
             response = self._http.post(f"{BASE_URL}/{path}", json=body, timeout=timeout)
