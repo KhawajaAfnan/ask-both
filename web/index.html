@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Both</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 6h14v12a7 7 0 0 1-14 0z' fill='%232146d0'/><path d='M16 6h14v12a7 7 0 0 1-14 0z' fill='%23f3a712'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a2140;--soft:#5a617c;--line:#dde1ec;--you:#2146d0;--you2:#e9eeff;--rival:#f3a712;--rival2:#fff4d9;--alert:#b8213f;--alert2:#fdebee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3,.sign,button{font-family:Gabarito,Figtree,sans-serif;font-weight:600}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;max-width:17ch;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:0 0 14px}
+h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}a{color:inherit}
+main{max-width:1040px;margin:auto;padding:clamp(28px,6vw,64px) 20px 150px}
+button{font-size:17px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.plain{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:0 4px;min-height:44px;font-size:15px}
+input{font:inherit;width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 14px;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--rival);outline-offset:2px}
+.lead{font-size:18px;color:var(--soft);max-width:56ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.awning{height:38px;--c:var(--you);background:repeating-linear-gradient(90deg,var(--c) 0 26px,#fff 26px 52px);border-radius:10px 10px 0 0;border:2px solid var(--c);border-bottom:0;
+ -webkit-mask:radial-gradient(13px at 13px calc(100% - 13px),#000 98%,#0000) 0 0/26px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat;mask:radial-gradient(13px at 13px calc(100% - 13px),#000 98%,#0000) 0 0/26px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 13px) no-repeat}
+.rival .awning{--c:var(--rival)}
+.front{padding:18px 20px 24px;margin-top:-13px;padding-top:34px;background:var(--you2);border-radius:10px}
+.rival .front{background:var(--rival2)}
+.front label{display:block;font:600 20px Gabarito,sans-serif;margin-bottom:10px}
+form.start{margin-top:36px}
+form.start .go{margin-top:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+::selection{background:var(--rival)}
+button{transition:background .2s cubic-bezier(.16,1,.3,1)}button:hover:not(:disabled){background:var(--you)}button.plain:hover{background:none;color:var(--you)}a:hover{color:var(--you)}a,summary{text-underline-offset:3px}
+.note{color:var(--soft);font-size:15px}
+.error{background:var(--alert2);color:var(--alert);padding:12px 16px;border-radius:10px;margin-top:18px;font-weight:500}
+#now{font-size:18px;color:var(--soft);margin-bottom:26px}
+#progress .shop{background:var(--you2);border-radius:10px;min-height:190px;padding:34px 20px 20px;margin-top:-13px}#progress .rival .shop{background:var(--rival2)}
+#progress .shop b{font:600 20px Gabarito,sans-serif;overflow-wrap:anywhere}
+#progress ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px}#progress li{padding:3px 0;overflow-wrap:anywhere;animation:in .45s cubic-bezier(.16,1,.3,1)}
+#asked{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}#asked span{background:var(--ink);color:#fff;padding:9px 15px;border-radius:16px 16px 16px 4px;animation:in .45s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{clip-path:inset(0 100% 0 0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.signs{position:sticky;top:0;background:#fff;z-index:2;padding-top:12px;margin-bottom:8px}
+.signs .awning{height:26px}
+.sign{font-size:18px;padding:2px 4px 10px;overflow-wrap:anywhere}
+.sign small{font:400 14px Figtree,sans-serif;color:var(--soft);display:block}
+.first{margin:0 0 56px}
+.first ol{margin:0;padding-left:22px}.first li{padding:5px 0}
+.turn{padding:26px 0 30px;border-top:1px solid var(--line)}
+.turn h3{background:var(--ink);color:#fff;width:fit-content;max-width:100%;padding:11px 18px;border-radius:18px 18px 18px 4px;margin-bottom:14px}
+.reply{background:var(--you2);border-radius:4px 14px 14px;padding:15px 18px}
+.rival.reply{background:var(--rival2)}
+.reply.none{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.you.reply.none.gap{box-shadow:inset 0 0 0 2px var(--alert)}
+.verdict{font-weight:600;font-size:14px;display:block;margin-bottom:3px}
+.gap .verdict{color:var(--alert)}
+.reply details{margin-top:8px;font-size:15px}summary{cursor:pointer;color:var(--soft);padding:4px 0}
+blockquote{margin:4px 0 6px;overflow-wrap:anywhere}
+.source{font-size:14px;overflow-wrap:anywhere}
+.clash{background:var(--alert2);border-radius:16px;padding:24px 26px 22px;margin-bottom:16px}
+.clash h3{color:var(--alert);margin-bottom:14px}
+.clash .said{background:#fff;border-radius:10px;padding:16px 18px}
+.clash blockquote{font:600 20px/1.3 Gabarito,sans-serif;margin:0 0 10px}
+.clash .long{font:400 17px/1.45 Figtree,sans-serif}
+.clash>p{margin-top:14px}
+#clashes{margin-bottom:56px}
+#results h1{max-width:22ch;margin-bottom:10px}#results .lead{margin-bottom:30px}
+.todo{margin-top:14px;max-width:74ch}
+.paste{display:flex;gap:12px;align-items:center;margin-top:10px;border:2px dashed #b9c0d6;border-radius:10px;padding:8px 8px 8px 16px}
+.paste p{flex:1}.paste button{font-size:15px;min-height:44px;padding:0 16px}
+#ask{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+#ask form{max-width:1000px;margin:auto;display:flex;gap:10px}#ask input{flex:1}
+#ads{margin:0 0 64px}#ads>p{color:var(--soft);max-width:66ch;margin-bottom:18px}
+.ad{margin-bottom:26px}.ad h3{margin-bottom:10px}
+.version{background:var(--you);color:#fff;border-radius:16px;padding:24px 26px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.b .version{background:var(--you2);color:var(--ink)}
+.version strong{font:600 30px/1.1 Gabarito,sans-serif;text-wrap:balance}.version p{font-size:18px;margin-bottom:8px}
+.version button{margin-top:auto;font-size:15px;min-height:44px;padding:0 16px;background:#fff;color:var(--ink)}.b .version button{background:var(--ink);color:#fff}
+.version button:hover{background:var(--rival)!important;color:var(--ink)!important}
+.ad figcaption{font-size:15px;color:var(--soft);margin:0 0 8px}.ad figure{margin:0;display:flex;flex-direction:column}.ad figure .version{flex:1}
+.ad details{font-size:15px;margin-top:8px}
+.offers{margin:4px 0 0;padding-left:20px}
+.wait{color:var(--soft)}
+@media(max-width:640px){.ad .pair,.clash .pair{grid-template-columns:1fr}.start .pair{grid-template-columns:1fr}.turn .pair{grid-template-columns:1fr;gap:10px}.reply::before{content:attr(data-host);font-size:14px;color:var(--soft);display:block}.paste{flex-direction:column;align-items:stretch;padding:14px}.signs{position:static}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+  <h1>What does your rival tell customers that you don’t?</h1>
+  <p class="lead">Enter both websites. We ask them what a customer would ask before buying, show you where yours falls short, and write ads from what you do better.</p>
+  <form class="start">
+    <div class="pair">
+      <div><div class="awning"></div><div class="front"><label for="mine">Your website</label><input id="mine" placeholder="yourshop.com" autocomplete="url" inputmode="url" required maxlength="300"></div></div>
+      <div class="rival"><div class="awning"></div><div class="front"><label for="rival">A rival’s website</label><input id="rival" placeholder="theirshop.com" autocomplete="off" inputmode="url" required maxlength="300"></div></div>
+    </div>
+    <div class="go"><button>Ask both websites</button><span class="note">Takes two to three minutes the first time.</span></div>
+    <p class="error" id="problem" role="alert" hidden></p>
+  </form>
+</section>
+<section id="progress" hidden>
+  <h1>Reading both shops</h1>
+  <p id="now" role="status"></p>
+  <div class="pair"><div><div class="awning"></div><div class="shop"><b></b><ul></ul></div></div><div class="rival"><div class="awning"></div><div class="shop"><b></b><ul></ul></div></div></div>
+  <div id="asked"></div>
+</section>
+<section id="results" hidden>
+  <h1 id="headline"></h1>
+  <p class="lead" id="sub"></p>
+  <div id="clashes"></div>
+  <div class="first" id="first"></div>
+  <div id="ads"></div>
+  <h2 id="side">Side by side</h2>
+  <div class="signs pair">
+    <div><div class="awning"></div><div class="sign" id="sign-you"></div></div>
+    <div class="rival"><div class="awning"></div><div class="sign" id="sign-rival"></div></div>
+  </div>
+  <div id="chat" aria-live="polite"></div>
+  <p class="note" id="limits"></p>
+  <button class="plain" id="again">Compare two other websites</button>
+</section>
+</main>
+<div id="ask" hidden><form><input id="question" aria-label="Ask both websites a question" placeholder="Ask anything a customer would ask" required minlength="3" maxlength="200"><button>Ask</button></form></div>
+<script>
+{
+const $=s=>document.querySelector(s)
+const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.filter(k=>k!=null));return n}
+const tidy=q=>q.replace(/\s*\n\s*[-*•|]?\s*/g,' / ').replace(/^[-*•|#\s]+/,'').replace(/[*_]{2,}/g,'')
+const SAYS={answered:'Clear answer',partly:'Only part of the answer',missing:'Doesn’t say',unconfirmed:'Couldn’t confirm'}
+let pair,hosts,turns=0
+const show=id=>{for(const s of['start','progress','results'])$('#'+s).hidden=s!==id;$('#ask').hidden=id!=='results';scrollTo(0,0)}
+const path=u=>{const l=new URL(u);return l.pathname==='/'?l.hostname:l.hostname+l.pathname}
+const link=u=>{const a=el('a','source',path(u));if(/^https?:/.test(u))a.href=u;a.target='_blank';a.rel='noopener';return a}
+
+function reply(r,side,torn){
+  const host=side==='you'?hosts.yours.host:hosts.rival.host
+  const bare=!r.answer,n=el('div',`reply ${side}${bare?' none':''}${torn||side==='you'&&r.verdict==='missing'?' gap':''}`)
+  n.dataset.host=host
+  n.append(el('span','verdict',torn?'Two different answers':SAYS[r.verdict]))
+  if(r.answer)n.append(el('p','',r.answer),el('details','',el('summary','','See where it says this'),el('blockquote','','“'+tidy(r.quote)+'”'),link(r.url)))
+  else n.append(el('p','note',r.verdict==='missing'?'Not found on the pages we read.':'An answer came back, but we couldn’t find its wording on the site, so we left it out.'))
+  return n
+}
+function copier(text){
+  const b=el('button','','Copy text');b.type='button'
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy text',1800)}
+  return b
+}
+function promos(){
+  const n=el('article','turn',el('h3','','What offers are you running?')),pair=el('div','pair')
+  for(const[side,s]of[['you',hosts.yours],['rival',hosts.rival]]){
+    const r=el('div',`reply ${side}${s.offers.length?'':' none'}`);r.dataset.host=s.host
+    r.append(s.offers.length?el('ul','offers',...s.offers.map(o=>el('li','',o.text+' ',link(o.url)))):el('p','note','No offers found on the pages we read.'))
+    pair.append(r)
+  }
+  n.append(pair);return n
+}
+function advert(a){
+  const v=(name,h,t,c)=>el('figure',c,el('figcaption','',name),el('div','version',el('strong','',h),el('p','',t),copier(h+'\n'+t)))
+  return el('div','ad',el('h3','',a.angle),el('div','pair',v('Version A leads with the benefit',a.a_headline,a.a_text,'a'),v('Version B leads with the worry',a.b_headline,a.b_text,'b')),
+    el('details','',el('summary','','See the fact it uses'),el('blockquote','','“'+tidy(a.quote)+'”'),link(a.url)))
+}
+function clash(c){
+  const said=(q,u)=>el('div','said',el('blockquote',q.length>90?'long':'','“'+tidy(q)+'”'),link(u))
+  return el('article','clash',el('h3','',c.about),el('div','pair',said(c.quote,c.url),said(c.conflict.quote,c.conflict.url)),c.explanation?el('p','',c.explanation):null)
+}
+function turn(row){
+  const n=el('article','turn',el('h3','',row.question));n.id='turn-'+turns++
+  n.append(el('div','pair',reply(row.yours,'you',hosts.clashes.some(c=>[c.quote,c.conflict.quote].some(q=>row.yours.quote&&(q.includes(row.yours.quote)||row.yours.quote.includes(q))))),reply(row.rival,'rival')))
+  if(row.next_step)n.append(el('p','todo',el('b','','What to do: '),row.next_step))
+  if(row.text_to_add){
+    n.append(el('div','paste',el('p','',row.text_to_add),copier(row.text_to_add)))
+  }
+  return n
+}
+function summary(rows){
+  const list=[]
+  rows.forEach((r,i)=>{
+    if(r.yours.verdict==='missing')list.push([r.rival.answer?1:2,i,r.rival.answer?'Your rival answers this and you don’t:':r.rival.verdict==='missing'?'Neither site answers':'Your site doesn’t answer'])
+    else if(r.yours.verdict==='partly')list.push([3,i,'You only half answer'])
+  })
+  list.sort((a,b)=>a[0]-b[0])
+  const box=$('#first');box.replaceChildren(el('h2','',list.length?'Questions you leave open':'No gaps found in these questions'))
+  if(list.length)box.append(el('ol','',...list.slice(0,4).map(([,i,t])=>{const a=el('a','','“'+rows[i].question+'”');a.href='#turn-'+i;return el('li','',t+' ',a)})))
+  else box.append(el('p','','Ask your own questions below to dig further.'))
+}
+function results(d){
+  hosts=d;turns=0
+  for(const[id,s]of[['you',d.yours],['rival',d.rival]])$('#sign-'+id).replaceChildren(s.host,el('small','',(id==='you'?'Your website, ':'Your rival, ')+s.pages.length+' pages read'))
+  const n=d.clashes.length,open=d.rows.filter(r=>['missing','partly'].includes(r.yours.verdict)).length
+  $('#headline').textContent=n?`Your website contradicts itself ${n===1?'once':n===2?'twice':n+' times'}`:open?`Customers leave with ${open} open question${open>1?'s':''}`:'Your website answers what customers ask'
+  $('#sub').textContent=`We asked ${d.yours.host} and ${d.rival.host} the same ${d.rows.length} questions and checked every answer against the page it came from.`
+  summary(d.rows);$('#chat').replaceChildren(...d.rows.map(turn));$('#chat').prepend(promos())
+  $('#clashes').replaceChildren(...(d.clashes.length?[...d.clashes.map(clash),el('p','todo','Decide which is right in each pair, then change the other page.')]:[]))
+  $('#ads').replaceChildren(el('h2','','Ads to test'),...(!d.ads?[el('p','','We couldn’t write the ads this time. Run the comparison again to retry; the rest is saved.')]:d.ads.length?[el('p','','Run both versions to the same audience for the same time, then keep the one that brings more orders. Read them before you publish.'),...d.ads.map(advert)]:[el('p','','We didn’t find a confirmed strength to build an ad on. Fix the points above first.')]))
+  $('#limits').textContent='“Doesn’t say” means we didn’t find it on the pages we read. It could be on another page. The questions are suggested by AI, not collected from your customers.'
+  show('results')
+}
+function fail(text){show('start');$('#problem').textContent=text;$('#problem').hidden=false}
+
+$('form.start').onsubmit=async e=>{
+  e.preventDefault();pair={mine:$('#mine').value.trim(),rival:$('#rival').value.trim()}
+  $('#problem').hidden=true;for(const u of document.querySelectorAll('#progress ul,#progress b,#asked'))u.replaceChildren();$('#now').textContent='Starting';show('progress')
+  try{
+    const r=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pair)})
+    if(!r.ok)return fail('Check both website addresses and try again.')
+    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',done=false
+    for(;;){
+      const c=await reader.read();if(c.done)break
+      buf+=c.value;const lines=buf.split('\n');buf=lines.pop()
+      for(const line of lines){const d=JSON.parse(line)
+        if(d.error)return fail(d.error)
+        if(d.result){done=true;results(d.result)}
+        const shops=[...document.querySelectorAll('#progress .shop')]
+        if(d.hosts)d.hosts.forEach((h,i)=>shops[i].firstChild.textContent=h)
+        if(d.page){const ul=shops.find(x=>x.firstChild.textContent===d.host)?.lastChild;ul?.append(el('li','',d.page==='/'?'Homepage':d.page))}
+        if(d.text)$('#now').textContent=d.text
+        if(d.questions)$('#asked').replaceChildren(...d.questions.map(q=>el('span','',q)))
+      }
+    }
+    if(!done)fail('The connection dropped. Try again.')
+  }catch{fail('The connection dropped. Try again.')}
+}
+$('#ask form').onsubmit=async e=>{
+  e.preventDefault();const input=$('#question'),b=$('#ask button'),q=input.value.trim()
+  b.disabled=true
+  const n=el('article','turn',el('h3','',q),el('p','wait','Asking both websites. This takes about a minute.'));$('#chat').append(n);n.scrollIntoView({block:'center'})
+  try{
+    const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pair,question:q})}),d=await r.json()
+    if(!r.ok)throw Error(d.error||'That question didn’t work. Try rewording it.')
+    n.replaceWith(turn(d));input.value=''
+  }catch(x){n.lastChild.className='error';n.lastChild.textContent=x.message}
+  b.disabled=false;input.focus()
+}
+$('#again').onclick=()=>{show('start');$('#mine').focus()}
+}
+</script>
+</body>
+</html>
