@@ -269,3 +269,7 @@ def test_examples_are_free_and_new_pairs_are_limited(monkeypatch):
     fresh = web.post("/api/compare", json={"mine": "a-shop.com", "rival": "b-shop.com"})
     assert "can’t run" in json.loads(fresh.text.splitlines()[-1])["error"]
     assert web.post("/api/ask", json={"mine": "a-shop.com", "rival": "b-shop.com", "question": "Do you deliver?"}).status_code == 429
+
+
+def test_offers_drop_bold_marks():
+    assert offers(shop("a.com", home="Free Shipping on all orders **Shop Now**"))[0]["text"] == "Free Shipping on all orders Shop Now"

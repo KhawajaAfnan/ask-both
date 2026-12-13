@@ -1,5 +1,7 @@
 # Ask Both
 
+**Try it live: [ask-both.vercel.app](https://ask-both.vercel.app).** The two finished examples open right away.
+
 **Shop websites give customers conflicting answers, and owners don't notice.** We tested five real business websites, and four contradicted themselves. Ask Both finds those mistakes before a customer does.
 
 | Website | One page says | Another page says |

@@ -241,7 +241,7 @@ def offers(site: dict, limit: int = 5) -> list[dict]:
     found = {}
     for page in site["pages"]:
         for line in page["text"].splitlines():
-            text = re.sub(r"^[\W_]+", "", re.sub(r"\s+", " ", line)).strip()
+            text = re.sub(r"^[\W_]+", "", re.sub(r"\s+", " ", line.replace("**", ""))).strip()
             if 8 <= len(text) <= 110 and "|" not in text and "testimonial" not in text.lower() and OFFER.search(text) and not re.search(r"rs\.? ?[\d,]{4,}", text, re.I):
                 found.setdefault(normalise(text), {"text": text, "url": page["url"]})
     kept = []
