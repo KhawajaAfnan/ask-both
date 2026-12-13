@@ -213,6 +213,20 @@ def test_slow_pages_do_not_hold_up_the_rest(monkeypatch):
     assert [p["url"] for p in site["pages"]] == ["https://a.com", "https://a.com/faq"]
 
 
+def test_a_home_page_with_only_a_country_picker_is_refused(monkeypatch, tmp_path):
+    class Picker(FakeClient):
+        def map(self, url):
+            return {"urls": []}
+
+        def scrape(self, url):
+            return {"result": {"markdown_content": "Select your country. " + "Pakistan, United Kingdom, United States, Global. " * 2}}
+
+    monkeypatch.setattr(site_module, "_check_public", lambda host: None)
+    monkeypatch.setattr(site_module, "CACHE", tmp_path)
+    with pytest.raises(site_module.SiteError, match="few words"):
+        list(site_module.read_site(Picker([]), "a.com"))
+
+
 def test_a_repeated_paragraph_takes_one_passage_slot():
     copy = "Delivery charges apply to every delivery order."
     shop = {"pages": [{"url": f"https://a.com/{i}", "text": copy} for i in range(3)] + [{"url": "https://a.com/x", "text": "Delivery takes two days. " + "Sofas and tables. " * 20}]}

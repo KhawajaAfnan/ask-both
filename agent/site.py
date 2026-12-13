@@ -165,6 +165,8 @@ def read_site(client: OlostepClient, address: str):
         pool.shutdown(wait=False, cancel_futures=True)
     if not pages:
         raise SiteError(f"We couldn’t read any pages on {host}.")
+    if sum(map(len, pages.values())) < 300:  # e.g. a home page that is only a country picker
+        raise SiteError(f"We could only read a few words on {host}, so there’s nothing to compare. Its home page may just be a country picker.")
     # Menus and footers repeat on every page and would crowd out the real answers.
     counts = Counter(line for text in pages.values() for line in set(text.splitlines()))
     limit = max(3, len(pages) * 0.6)
